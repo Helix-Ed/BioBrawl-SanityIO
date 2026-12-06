@@ -204,6 +204,50 @@ export const eventType = defineType({
         },
       ],
     },
+    {
+      name: 'prizeTotal',
+      title: 'Prize total headline',
+      type: 'string',
+      description: 'Shown on the Register page, e.g. "Over $2,500"',
+    },
+    {
+      name: 'guestSpeakers',
+      title: 'Guest speakers',
+      type: 'object',
+      description: 'Guest speaker section on the Register page.',
+      fields: [
+        { name: 'status', title: 'Status', type: 'string', description: 'e.g. "TBA" or "Announced"' },
+        { name: 'intro', title: 'Intro', type: 'text', rows: 3 },
+        {
+          name: 'topics',
+          title: 'Topics',
+          type: 'array',
+          of: [
+            {
+              name: 'topic',
+              type: 'object',
+              fields: [
+                {
+                  name: 'icon',
+                  title: 'Icon',
+                  type: 'string',
+                  options: {
+                    list: [
+                      {title: 'Flask (research)', value: 'flask'},
+                      {title: 'College', value: 'college'},
+                      {title: 'Briefcase (business)', value: 'briefcase'},
+                    ],
+                  },
+                },
+                { name: 'title', title: 'Title', type: 'string', validation: Rule => Rule.required() },
+                { name: 'blurb', title: 'Blurb', type: 'string' },
+              ],
+              preview: {select: {title: 'title', subtitle: 'blurb'}},
+            },
+          ],
+        },
+      ],
+    },
     { name: 'contact', title: 'Contact', type: 'string' },
     {
       name: 'results',
